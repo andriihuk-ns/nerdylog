@@ -8,14 +8,12 @@ const nextConfig: NextConfig = {
   // `/` → `/my-time` at the routing layer (a redirect() inside page.tsx trips the
   // Cache Components prerender validation in dev).
   async redirects() {
-    return [{ source: "/", destination: "/my-time", permanent: false }];
-  },
-  // Storybook is generated into public/dev/storybook at deploy time (see vercel.json).
-  // Fallback rewrites keep the directory URL working; assets resolve directly.
-  async rewrites() {
-    return {
-      beforeFiles: [{ source: "/dev/storybook", destination: "/dev/storybook/index.html" }],
-    };
+    return [
+      { source: "/", destination: "/my-time", permanent: false },
+      // Storybook's manager uses relative asset URLs (./sb-manager/...). Served at
+      // `/dev/storybook` they would resolve under `/dev/` and 404, so land on the file.
+      { source: "/dev/storybook", destination: "/dev/storybook/index.html", permanent: false },
+    ];
   },
   images: {
     // Slack avatars (users.list / OIDC picture)
