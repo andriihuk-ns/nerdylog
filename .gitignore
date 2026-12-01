@@ -17,6 +17,7 @@
 /.next/
 /out/
 /storybook-static/
+/public/dev/storybook/
 
 # production
 /build
