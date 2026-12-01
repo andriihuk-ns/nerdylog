@@ -65,6 +65,7 @@ export const WithIcon: Story = {
 };
 
 export const AsLink: Story = {
+  args: { variant: "link" },
   render: (args) => (
     <Button {...args} asChild>
       <a href="#projects">Open projects</a>
