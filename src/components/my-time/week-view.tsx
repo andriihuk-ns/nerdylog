@@ -9,6 +9,7 @@ import { useHotkeys } from "@/hooks/use-hotkeys";
 import { useToast } from "@/hooks/use-toast";
 import { useConfirm } from "@/hooks/use-confirm";
 import { Toast } from "@/components/ui/toast";
+import { Numeric } from "@/components/ui/typography";
 import { PeriodSwitcher } from "@/components/shell/period-switcher";
 import { addDays, isWeekend, mondayOf, weekDays } from "@/components/lib/dates";
 import { useFormat } from "@/hooks/use-format";
@@ -163,9 +164,9 @@ export function WeekView({ weekStart, today, entries, holidayNames, projects, us
           />
           <p className="flex items-baseline gap-2">
             <span className="text-xs font-medium text-muted-foreground">{t("weeklyTotal")}</span>
-            <data value={matrix.weekTotal} className="tabular text-xl font-semibold">
+            <Numeric value={matrix.weekTotal} size="xl">
               {tc("hours", { value: f.hours(matrix.weekTotal) })}
-            </data>
+            </Numeric>
           </p>
         </div>
         {actions}

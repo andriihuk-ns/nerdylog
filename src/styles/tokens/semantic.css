@@ -1,0 +1,136 @@
+/*
+ * Tier 2 — Semantic Tokens (Light & Dark theme parity).
+ * Maps Tier 1 primitives to functional UI roles and WCAG-verified contrast pairs.
+ */
+:root {
+  /* Motion */
+  --duration-fast: var(--primitive-duration-fast);
+  --duration-base: var(--primitive-duration-base);
+  --duration-slow: var(--primitive-duration-slow);
+
+  /* Elevation */
+  --shadow-elevated: var(--primitive-shadow-elevated-light);
+  --shadow-pill: var(--primitive-shadow-pill-light);
+  --sticky-edge-shadow-left: var(--primitive-shadow-sticky-left-light);
+  --sticky-edge-shadow-right: var(--primitive-shadow-sticky-right-light);
+
+  /* Layout */
+  --radius: var(--primitive-radius-base);
+  --hairline: 1px;
+  --target-min: 44px;
+
+  /* Surfaces + Ink (Light) */
+  --background: var(--primitive-neutral-0);
+  --foreground: var(--primitive-neutral-950);
+  --card: var(--primitive-neutral-0);
+  --card-foreground: var(--primitive-neutral-950);
+  --popover: var(--primitive-neutral-0);
+  --popover-foreground: var(--primitive-neutral-950);
+  --primary: var(--primitive-neutral-900);
+  --primary-foreground: var(--primitive-neutral-50);
+  --secondary: var(--primitive-neutral-100);
+  --secondary-foreground: var(--primitive-neutral-900);
+  --muted: var(--primitive-neutral-100);
+  --muted-foreground: var(--primitive-neutral-550);
+  --accent: var(--primitive-neutral-100);
+  --accent-foreground: var(--primitive-neutral-900);
+  --destructive: var(--primitive-red-700);
+  --destructive-foreground: var(--primitive-neutral-0);
+  --border: var(--primitive-neutral-250);
+  --input: var(--primitive-neutral-300);
+  --input-hover: var(--primitive-neutral-400);
+  --ring: var(--primitive-neutral-500);
+  --brand-accent: var(--primitive-brand-orange);
+
+  /* Meaning Tokens (Light) */
+  --work: var(--primitive-emerald-700);
+  --work-foreground: var(--primitive-neutral-0);
+  --work-subtle: var(--primitive-emerald-50);
+
+  --warning: var(--primitive-amber-700);
+  --warning-foreground: var(--primitive-neutral-0);
+  --warning-subtle: var(--primitive-amber-50);
+
+  --pto: var(--primitive-rose-700);
+  --pto-foreground: var(--primitive-neutral-0);
+  --pto-subtle: var(--primitive-rose-50);
+
+  --holiday: var(--primitive-slate-600);
+  --holiday-foreground: var(--primitive-neutral-0);
+  --holiday-subtle: var(--primitive-slate-100);
+
+  /* Charts */
+  --chart-1: var(--work);
+  --chart-2: var(--holiday);
+  --chart-3: var(--warning);
+  --chart-4: var(--pto);
+  --chart-5: var(--primitive-neutral-400);
+
+  /* Sidebar */
+  --sidebar: var(--primitive-neutral-0);
+  --sidebar-foreground: var(--primitive-neutral-950);
+  --sidebar-primary: var(--primitive-neutral-900);
+  --sidebar-primary-foreground: var(--primitive-neutral-50);
+  --sidebar-accent: var(--primitive-neutral-200);
+  --sidebar-accent-foreground: var(--primitive-neutral-950);
+  --sidebar-border: var(--primitive-neutral-250);
+  --sidebar-ring: var(--primitive-neutral-500);
+}
+
+.dark {
+  /* Elevation (Dark) */
+  --shadow-elevated: var(--primitive-shadow-elevated-dark);
+  --shadow-pill: var(--primitive-shadow-pill-dark);
+  --sticky-edge-shadow-left: var(--primitive-shadow-sticky-left-dark);
+  --sticky-edge-shadow-right: var(--primitive-shadow-sticky-right-dark);
+
+  /* Surfaces + Ink (Dark) */
+  --background: var(--primitive-neutral-950);
+  --foreground: var(--primitive-neutral-100);
+  --card: var(--primitive-neutral-900);
+  --card-foreground: var(--primitive-neutral-100);
+  --popover: var(--primitive-neutral-875);
+  --popover-foreground: var(--primitive-neutral-100);
+  --primary: var(--primitive-neutral-100);
+  --primary-foreground: var(--primitive-neutral-900);
+  --secondary: var(--primitive-neutral-850);
+  --secondary-foreground: var(--primitive-neutral-100);
+  --muted: var(--primitive-neutral-850);
+  --muted-foreground: var(--primitive-neutral-400);
+  --accent: var(--primitive-neutral-850);
+  --accent-foreground: var(--primitive-neutral-100);
+  --destructive: var(--primitive-red-400);
+  --destructive-foreground: var(--primitive-neutral-950);
+  --border: var(--primitive-neutral-800);
+  --input: var(--primitive-neutral-700);
+  --input-hover: var(--primitive-neutral-600);
+  --ring: var(--primitive-neutral-400);
+
+  /* Meaning Tokens (Dark) */
+  --work: var(--primitive-emerald-400);
+  --work-foreground: var(--primitive-emerald-950);
+  --work-subtle: var(--primitive-emerald-900);
+
+  --warning: var(--primitive-amber-400);
+  --warning-foreground: var(--primitive-amber-950);
+  --warning-subtle: var(--primitive-amber-900);
+
+  --pto: var(--primitive-rose-400);
+  --pto-foreground: var(--primitive-rose-950);
+  --pto-subtle: var(--primitive-rose-900);
+
+  --holiday: var(--primitive-slate-400);
+  --holiday-foreground: var(--primitive-slate-950);
+  --holiday-subtle: var(--primitive-slate-900);
+
+  --chart-5: var(--primitive-neutral-650);
+
+  --sidebar: var(--primitive-neutral-900);
+  --sidebar-foreground: var(--primitive-neutral-100);
+  --sidebar-primary: var(--primitive-neutral-100);
+  --sidebar-primary-foreground: var(--primitive-neutral-900);
+  --sidebar-accent: var(--primitive-neutral-850);
+  --sidebar-accent-foreground: var(--primitive-neutral-100);
+  --sidebar-border: var(--primitive-neutral-800);
+  --sidebar-ring: var(--primitive-neutral-400);
+}

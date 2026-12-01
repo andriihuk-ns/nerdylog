@@ -11,13 +11,13 @@ function createChip(url: string): HTMLSpanElement {
   chip.contentEditable = "false";
   chip.dataset.url = url;
   chip.title = url;
-  chip.className = "mx-0.5 inline-flex max-w-full items-center gap-1 rounded-md border bg-muted/60 px-1.5 py-px align-baseline text-xs font-medium whitespace-nowrap select-all";
+  chip.className = "mx-0.5 inline-flex max-w-full items-center gap-1 rounded-sm border bg-muted/60 px-1.5 py-px align-baseline text-xs font-medium whitespace-nowrap select-all";
   const favicon = faviconUrl(url);
   if (favicon) {
     const image = document.createElement("img");
     image.src = favicon;
     image.alt = "";
-    image.className = "size-3 shrink-0 rounded-[2px]";
+    image.className = "size-3 shrink-0 rounded-[var(--favicon-radius)]";
     chip.append(image);
   }
   const label = document.createElement("span");

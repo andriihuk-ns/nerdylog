@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import type { PtoBalance } from "@/contracts";
-import { cn } from "@/lib/utils";
+import { MetricCard } from "@/components/ui/metric-card";
+import { Numeric } from "@/components/ui/typography";
 import { useFormat } from "@/hooks/use-format";
 
 /** Annual balances for vacation and sick leave; each allowance is tracked independently. */
@@ -9,42 +10,39 @@ export function PtoBalanceCard({ balance }: { balance: PtoBalance }) {
   const t = useTranslations("pto");
   const f = useFormat();
   return (
-    <section aria-labelledby="pto-title" className="flex flex-col gap-4 rounded-lg border bg-card p-6">
-      <div className="flex items-baseline justify-between gap-2">
-        <h2 id="pto-title" className="text-lg font-semibold">
-          {t("title")}
-        </h2>
-        <span className="tabular text-xs font-medium text-muted-foreground">{year}</span>
-      </div>
+    <MetricCard id="pto-title" title={t("title")} subtitle={String(year)}>
       <dl className="grid grid-cols-2 gap-4 border-t pt-4">
         <div className="flex flex-col gap-1">
           <dt className="text-xs font-medium text-muted-foreground">{t("vacationBalance")}</dt>
           <dd className="flex flex-col gap-1">
             {remainingDays !== null && allowanceDays !== null ? (
-              <BalanceValue remaining={remainingDays} />
-            ) : <span className="text-sm text-muted-foreground">{t("noAllowance")}</span>}
-            <span className="text-xs text-muted-foreground">{t("used", { count: vacationUsedDays, value: f.count(vacationUsedDays) })}</span>
+              <Numeric value={remainingDays} size="xl" tone={remainingDays < 0 ? "pto" : "default"} className="block">
+                {f.count(remainingDays)}
+              </Numeric>
+            ) : (
+              <span className="text-sm text-muted-foreground">{t("noAllowance")}</span>
+            )}
+            <span className="text-xs text-muted-foreground">
+              {t("used", { count: vacationUsedDays, value: f.count(vacationUsedDays) })}
+            </span>
           </dd>
         </div>
         <div className="flex flex-col gap-1">
           <dt className="text-xs font-medium text-muted-foreground">{t("sickDays")}</dt>
           <dd className="flex flex-col gap-1">
             {sickRemainingDays !== null && sickAllowanceDays !== null ? (
-              <BalanceValue remaining={sickRemainingDays} />
-            ) : <span className="text-sm text-muted-foreground">{t("noSickAllowance")}</span>}
-            <span className="text-xs text-muted-foreground">{t("used", { count: sickUsedDays, value: f.count(sickUsedDays) })}</span>
+              <Numeric value={sickRemainingDays} size="xl" tone={sickRemainingDays < 0 ? "pto" : "default"} className="block">
+                {f.count(sickRemainingDays)}
+              </Numeric>
+            ) : (
+              <span className="text-sm text-muted-foreground">{t("noSickAllowance")}</span>
+            )}
+            <span className="text-xs text-muted-foreground">
+              {t("used", { count: sickUsedDays, value: f.count(sickUsedDays) })}
+            </span>
           </dd>
         </div>
       </dl>
-    </section>
-  );
-}
-
-function BalanceValue({ remaining }: { remaining: number }) {
-  const f = useFormat();
-  return (
-    <data value={remaining} className={cn("tabular block text-2xl font-semibold", remaining < 0 && "text-pto")}>
-      {f.count(remaining)}
-    </data>
+    </MetricCard>
   );
 }

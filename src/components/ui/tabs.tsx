@@ -77,9 +77,8 @@ function TabsTrigger({
         "before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-['']",
         // Default variant: raised pill inside the track.
         "group-data-[variant=default]/tabs-list:data-active:bg-card group-data-[variant=default]/tabs-list:data-active:text-foreground",
-        "group-data-[variant=default]/tabs-list:data-active:shadow-[0_1px_2px_0_rgb(0_0_0/0.06),0_0_0_1px_rgb(0_0_0/0.06)]",
+        "group-data-[variant=default]/tabs-list:data-active:shadow-[var(--shadow-pill)]",
         "dark:group-data-[variant=default]/tabs-list:data-active:bg-foreground/10",
-        "dark:group-data-[variant=default]/tabs-list:data-active:shadow-[0_1px_2px_0_rgb(0_0_0/0.4),inset_0_0_0_1px_rgb(255_255_255/0.06)]",
         // Line variant: underline indicator.
         "group-data-[variant=line]/tabs-list:data-active:text-foreground",
         "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",

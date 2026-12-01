@@ -1,0 +1,97 @@
+/*
+ * Tier 1 — Primitive Tokens (raw palette, typography, spacing, radii, elevation, motion).
+ * Never reference these directly in components; map them through semantic.css and components.css.
+ */
+:root {
+  /* Neutral Ramp */
+  --primitive-neutral-0: #ffffff;
+  --primitive-neutral-50: #fafafa;
+  --primitive-neutral-100: #f4f4f5;
+  --primitive-neutral-200: #e9e9ec;
+  --primitive-neutral-250: #e4e4e7;
+  --primitive-neutral-300: #d4d4d8;
+  --primitive-neutral-400: #a1a1aa;
+  --primitive-neutral-500: #71717a;
+  --primitive-neutral-550: #5f5f67;
+  --primitive-neutral-600: #5c5c66;
+  --primitive-neutral-650: #52525b;
+  --primitive-neutral-700: #3f3f46;
+  --primitive-neutral-800: #2a2a2e;
+  --primitive-neutral-850: #232326;
+  --primitive-neutral-875: #1c1c1f;
+  --primitive-neutral-900: #18181b;
+  --primitive-neutral-950: #111113;
+
+  /* Semantic Ramps */
+  --primitive-emerald-400: #34d399;
+  --primitive-emerald-700: #047857;
+  --primitive-emerald-900: #0d2a20;
+  --primitive-emerald-950: #04261a;
+  --primitive-emerald-50: #ecfdf5;
+
+  --primitive-amber-400: #fbbf24;
+  --primitive-amber-700: #b45309;
+  --primitive-amber-900: #2b2110;
+  --primitive-amber-950: #261a00;
+  --primitive-amber-50: #fff8e6;
+
+  --primitive-rose-400: #fb7185;
+  --primitive-rose-700: #be123c;
+  --primitive-rose-900: #2e1519;
+  --primitive-rose-950: #2a0a10;
+  --primitive-rose-50: #fff1f2;
+
+  --primitive-slate-100: #f1f5f9;
+  --primitive-slate-400: #94a3b8;
+  --primitive-slate-600: #475569;
+  --primitive-slate-900: #1c222c;
+  --primitive-slate-950: #0f172a;
+
+  --primitive-red-400: #f87171;
+  --primitive-red-700: #c81e1e;
+
+  --primitive-brand-orange: #ffa500;
+
+  /* Typography Scale */
+  --primitive-text-xs: 0.75rem;      /* 12px */
+  --primitive-text-sm: 0.875rem;     /* 14px */
+  --primitive-text-callout: 0.9375rem; /* 15px */
+  --primitive-text-lg: 1.125rem;     /* 18px */
+  --primitive-text-xl: 1.25rem;      /* 20px */
+  --primitive-text-2xl: 1.5rem;      /* 24px */
+
+  --primitive-leading-xs: 1rem;      /* 16px */
+  --primitive-leading-sm: 1.25rem;   /* 20px */
+  --primitive-leading-callout: 1.375rem; /* 22px */
+  --primitive-leading-lg: 1.5rem;    /* 24px */
+  --primitive-leading-2xl: 2rem;     /* 32px */
+
+  /* Spacing Scale (4px base) */
+  --primitive-space-1: 0.25rem;  /* 4px */
+  --primitive-space-2: 0.5rem;   /* 8px */
+  --primitive-space-3: 0.75rem;  /* 12px */
+  --primitive-space-4: 1rem;     /* 16px */
+  --primitive-space-6: 1.5rem;   /* 24px */
+  --primitive-space-8: 2rem;     /* 32px */
+  --primitive-space-12: 3rem;    /* 48px */
+
+  /* Border Radii */
+  --primitive-radius-2xs: 2px;
+  --primitive-radius-base: 0.625rem; /* 10px */
+  --primitive-radius-full: 9999px;
+
+  /* Elevation */
+  --primitive-shadow-elevated-light: 0 8px 24px rgb(0 0 0 / 0.08);
+  --primitive-shadow-elevated-dark: 0 8px 24px rgb(0 0 0 / 0.4);
+  --primitive-shadow-pill-light: 0 1px 2px 0 rgb(0 0 0 / 0.06), 0 0 0 1px rgb(0 0 0 / 0.06);
+  --primitive-shadow-pill-dark: 0 1px 2px 0 rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  --primitive-shadow-sticky-left-light: 4px 0 8px -5px rgb(17 17 19 / 0.2);
+  --primitive-shadow-sticky-right-light: -4px 0 8px -5px rgb(17 17 19 / 0.2);
+  --primitive-shadow-sticky-left-dark: 4px 0 8px -5px rgb(0 0 0 / 0.48);
+  --primitive-shadow-sticky-right-dark: -4px 0 8px -5px rgb(0 0 0 / 0.48);
+
+  /* Motion */
+  --primitive-duration-fast: 120ms;
+  --primitive-duration-base: 200ms;
+  --primitive-duration-slow: 320ms;
+}

@@ -120,7 +120,7 @@ export function FloatingHead({ children, className, rows }: Props) {
     <div ref={wrapperRef} className="relative isolate flow-root">
       <div ref={trackRef} aria-hidden className="pointer-events-none absolute inset-x-0 z-10">
         {/* top = app header height (h-14 + 1px border). Not `inert`: it must catch clicks, or they reach hidden rows. */}
-        <div ref={stripRef} className="pointer-events-auto sticky top-[57px] overflow-x-auto border-x border-t bg-card [scrollbar-width:none]" />
+        <div ref={stripRef} className="pointer-events-auto sticky top-[var(--header-sticky-top)] overflow-x-auto border-x border-t bg-card [scrollbar-width:none]" />
       </div>
       <div ref={frameRef} className={cn("isolate overflow-x-auto", className)}>
         {children}

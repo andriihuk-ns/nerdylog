@@ -13,4 +13,4 @@ export const SEGMENT_BASE = [
 ].join(" ");
 
 export const SEGMENT_ACTIVE =
-  "bg-card text-foreground shadow-[0_1px_2px_0_rgb(0_0_0/0.06),0_0_0_1px_rgb(0_0_0/0.06)] dark:bg-foreground/10 dark:shadow-[0_1px_2px_0_rgb(0_0_0/0.4),inset_0_0_0_1px_rgb(255_255_255/0.06)]";
+  "bg-card text-foreground shadow-[var(--shadow-pill)] dark:bg-foreground/10";

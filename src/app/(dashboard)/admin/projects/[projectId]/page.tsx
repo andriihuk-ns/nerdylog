@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import type { ProjectView } from "@/contracts";
 import { requireActor } from "@/server/auth/session";
 import { listOffices } from "@/server/services/office-service";
 import { listProjects } from "@/server/services/project-service";

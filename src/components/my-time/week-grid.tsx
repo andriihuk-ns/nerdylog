@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import type { IsoDate } from "@/contracts";
 import { cn } from "@/lib/utils";
 import { useGridNavigation } from "@/hooks/use-grid-navigation";
+import { Button } from "@/components/ui/button";
 import { FloatingHead } from "@/components/shell/floating-head";
 import { isWeekend } from "@/components/lib/dates";
 import { useFormat } from "@/hooks/use-format";
@@ -102,7 +103,7 @@ export function WeekGrid(props: Props) {
                   align="center"
                   className={cn(
                     "h-10 border-b border-l border-border px-3 text-center font-medium",
-                    DAY_STATUS_COLUMN[display[i]] || (isWeekend(d) && "bg-[color-mix(in_srgb,var(--muted)_50%,var(--card))]"),
+                    DAY_STATUS_COLUMN[display[i]] || (isWeekend(d) && "bg-muted/50"),
                   )}
                 >
                   {head.weekday} <span className="tabular">{head.day}</span>
@@ -141,14 +142,16 @@ export function WeekGrid(props: Props) {
                     <span className="min-w-0 flex-1 truncate" title={name}>
                       {name}
                     </span>
-                    <button
+                    <Button
                       type="button"
+                      variant="ghost"
+                      size="icon"
                       onClick={() => onRemoveRow(row)}
                       aria-label={t("removeRow", { name })}
-                      className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground opacity-100 hover:bg-muted hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:size-8 sm:opacity-0 sm:group-hover:opacity-100"
+                      className="hit-target-expand size-11 shrink-0 text-muted-foreground opacity-100 hover:text-foreground focus-visible:opacity-100 sm:size-8 sm:opacity-0 sm:group-hover:opacity-100"
                     >
                       <X aria-hidden className="size-4" />
-                    </button>
+                    </Button>
                   </span>
                 </th>
                 {row.cells.map((cell, c) => {

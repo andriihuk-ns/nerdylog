@@ -1,4 +1,5 @@
 import { PROVIDER_NAMES, segmentTextWithLinks, type ArtifactLink } from "@/contracts";
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 /** A17 chip text: "Figma · Map modal"; plain web links show only the host. */
@@ -11,23 +12,25 @@ export function ArtifactChip({ link }: { link: ArtifactLink }) {
   const label = chipLabel(link);
   const favicon = faviconUrl(link.url);
   return (
-    <a
-      href={link.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={link.url}
-      data-provider={link.provider}
-      className="mx-0.5 inline-flex max-w-full items-center gap-1 rounded-md border bg-muted/60 px-1.5 py-px align-baseline text-xs font-medium text-foreground no-underline hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-    >
-      {favicon ? (
-        <>
-          {/* Favicons are already tiny; direct loading keeps arbitrary linked hosts out of image config. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={favicon} alt="" loading="lazy" className="size-3 shrink-0 rounded-[2px]" />
-        </>
-      ) : null}
-      <span className="max-w-48 truncate">{label}</span>
-    </a>
+    <Badge asChild variant="artifact" size="xs" radius="pill">
+      <a
+        href={link.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={link.url}
+        data-provider={link.provider}
+        className="mx-0.5 max-w-full align-baseline no-underline"
+      >
+        {favicon ? (
+          <>
+            {/* Favicons are already tiny; direct loading keeps arbitrary linked hosts out of image config. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={favicon} alt="" loading="lazy" className="size-3 shrink-0 rounded-[var(--favicon-radius)]" />
+          </>
+        ) : null}
+        <span className="max-w-48 truncate">{label}</span>
+      </a>
+    </Badge>
   );
 }
 

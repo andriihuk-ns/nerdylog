@@ -14,7 +14,7 @@ export function LinkFavicon({ url }: { url: string }) {
   return (
     <span aria-hidden className="flex size-4 shrink-0 items-center justify-center">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {favicon ? <img src={favicon} alt="" className="size-4 rounded-[2px]" /> : null}
+      {favicon ? <img src={favicon} alt="" className="size-4 rounded-[var(--favicon-radius)]" /> : null}
     </span>
   );
 }

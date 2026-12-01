@@ -1,0 +1,27 @@
+/*
+ * Tier 3 — Component Tokens.
+ * Shared dimensions, radii, and surface rules referenced by UI atoms, molecules, and organisms.
+ */
+:root {
+  /* Shell & Layout */
+  --header-height: 3.5rem; /* 56px */
+  --header-sticky-top: calc(var(--header-height) + var(--hairline));
+  --page-max-width: 1280px;
+  --drawer-width: 25rem; /* 400px */
+
+  /* Controls & Hit Targets */
+  --control-height-xs: 1.75rem; /* 28px */
+  --control-height-sm: 2.25rem; /* 36px */
+  --control-height-md: 2.75rem; /* 44px */
+  --control-height-lg: 3rem;    /* 48px */
+
+  /* Component Radii */
+  --favicon-radius: var(--primitive-radius-2xs);
+  --pill-radius: calc(var(--radius) * 0.6); /* 6px */
+  --control-radius: calc(var(--radius) * 0.8); /* 8px */
+  --surface-radius: var(--radius); /* 10px */
+
+  /* Data Grids */
+  --grid-cell-min-width: 15rem; /* 240px */
+  --pinned-divider-strong: color-mix(in srgb, var(--foreground) 20%, transparent);
+}

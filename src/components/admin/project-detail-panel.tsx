@@ -1,13 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
-import { ArrowLeft, CircleCheck, CircleX, Clock, Hash, RefreshCw, Users } from "lucide-react";
+import { CircleCheck, CircleX, Clock, Hash, RefreshCw, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { OfficeView, ProjectView, SlackChannelOption, ProjectMemberAllocation } from "@/contracts";
 import { refreshProjectMembersAction } from "@/app/(dashboard)/admin/project-actions";
 import { Button } from "@/components/ui/button";
+import { DetailHeader, type DetailHeaderItem } from "@/components/ui/detail-header";
 import { Toast } from "@/components/ui/toast";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
@@ -41,6 +41,20 @@ export function ProjectDetailPanel({ project, offices, channels }: Props) {
 
   const office = offices.find((o) => o.id === project.statusPromptOfficeId) ?? offices.find((o) => o.code === "UA");
   const asksAt = t("asksAt", { time: project.statusPromptTime, zone: cityName(project.statusPromptTimezone ?? office?.timezone ?? "Europe/Kyiv") });
+  const status = project.isActive ? tc("active") : tc("archived");
+  const memberCount = t("memberCount", { count: project.memberAllocations.length });
+  const headerItems: DetailHeaderItem[] = [
+    { key: "channel", label: t("columns.channel"), icon: <Hash className="size-4" />, value: channelDisplay },
+    { key: "members", label: t("team"), icon: <Users className="size-4" />, value: memberCount, ariaLabel: memberCount },
+    { key: "prompt", label: t("columns.prompt"), icon: <Clock className="size-4" />, value: <span className="tabular">{asksAt}</span> },
+    {
+      key: "status",
+      label: t("columns.status"),
+      icon: project.isActive ? <CircleCheck className="size-4 text-work" /> : <CircleX className="size-4" />,
+      value: status,
+      ariaLabel: `${t("columns.status")}: ${status}`,
+    },
+  ];
 
   function refreshMembers() {
     startRefresh(async () => {
@@ -57,50 +71,26 @@ export function ProjectDetailPanel({ project, offices, channels }: Props) {
 
   return (
     <section className="flex flex-col gap-6" aria-labelledby="project-detail-title">
-      <Link href="/admin?tab=projects" className="inline-flex min-h-11 w-fit items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <ArrowLeft aria-hidden className="size-4" />
-        {t("backToProjects")}
-      </Link>
-
-      <header className="flex items-start justify-between gap-4">
-        <div className="min-w-0 flex-1">
-          <h1 id="project-detail-title" className="truncate text-2xl font-semibold tracking-tight">{project.name}</h1>
-          <dl className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-            <div className="inline-flex items-center gap-1.5">
-              <dt className="sr-only">{t("columns.channel")}</dt>
-              <dd className="inline-flex items-center gap-1.5"><Hash aria-hidden className="size-4 shrink-0" />{channelDisplay}</dd>
-            </div>
-            <div className="inline-flex items-center gap-1.5">
-              <dt className="sr-only">{t("team")}</dt>
-              <dd className="inline-flex items-center gap-1.5" aria-label={t("memberCount", { count: project.memberAllocations.length })}>
-                <Users aria-hidden className="size-4 shrink-0" />{t("memberCount", { count: project.memberAllocations.length })}
-              </dd>
-            </div>
-            <div className="inline-flex items-center gap-1.5">
-              <dt className="sr-only">{t("columns.prompt")}</dt>
-              <dd className="tabular inline-flex items-center gap-1.5"><Clock aria-hidden className="size-4 shrink-0" />{asksAt}</dd>
-            </div>
-            <div className="inline-flex items-center gap-1.5">
-              <dt className="sr-only">{t("columns.status")}</dt>
-              <dd className="inline-flex items-center gap-1.5" aria-label={`${t("columns.status")}: ${project.isActive ? tc("active") : tc("archived")}`}>
-                {project.isActive ? <CircleCheck aria-hidden className="size-4 shrink-0 text-work" /> : <CircleX aria-hidden className="size-4 shrink-0" />}
-                {project.isActive ? tc("active") : tc("archived")}
-              </dd>
-            </div>
-          </dl>
-        </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={refreshMembers}
-          disabled={refreshing || !project.slackChannelId}
-          className="hit-target"
-          title={!project.slackChannelId ? t("refreshNeedsChannel") : t("refresh")}
-          aria-label={refreshing ? t("refreshing") : t("refresh")}
-        >
-          <RefreshCw aria-hidden className={cn(refreshing && "motion-safe:animate-spin")} />
-        </Button>
-      </header>
+      <DetailHeader
+        backHref="/admin?tab=projects"
+        backLabel={t("backToProjects")}
+        title={project.name}
+        titleId="project-detail-title"
+        items={headerItems}
+        action={
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={refreshMembers}
+            disabled={refreshing || !project.slackChannelId}
+            className="hit-target"
+            title={!project.slackChannelId ? t("refreshNeedsChannel") : t("refresh")}
+            aria-label={refreshing ? t("refreshing") : t("refresh")}
+          >
+            <RefreshCw aria-hidden className={cn(refreshing && "motion-safe:animate-spin")} />
+          </Button>
+        }
+      />
 
       <section className="flex flex-col gap-3" aria-label={t("team")}>
         {project.memberAllocations.length > 0 ? (

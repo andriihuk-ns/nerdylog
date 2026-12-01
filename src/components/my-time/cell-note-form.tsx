@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { DialogClose, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PresetGroup } from "@/components/ui/preset-group";
 import { parseHoursInput } from "@/components/lib/format";
 import { useConfirm } from "@/hooks/use-confirm";
 import { ChecklistEditor } from "./checklist-editor";
@@ -134,24 +135,16 @@ export function CellNoteForm({ title, hoursDraft, notes, entryCount, onSave, onC
                 }}
                 className="tabular h-11 w-24 text-left"
               />
-              <div role="group" aria-label={t("note.quickDurations")} className="flex flex-wrap items-center gap-1">
-                {QUICK_HOURS.map((option) => (
-                  <Button
-                    key={option.label}
-                    type="button"
-                    size="sm"
-                    variant={hours === String(option.value) ? "default" : "outline"}
-                    className="min-h-11 w-[4.5rem] px-2"
-                    aria-pressed={hours === String(option.value)}
-                    onClick={() => {
-                      setHours(String(option.value));
-                      setHoursError(null);
-                    }}
-                  >
-                    {option.label}
-                  </Button>
-                ))}
-              </div>
+              <PresetGroup
+                label={t("note.quickDurations")}
+                value={QUICK_HOURS.find((o) => String(o.value) === hours)?.value ?? null}
+                onSelect={(val) => {
+                  setHours(String(val));
+                  setHoursError(null);
+                }}
+                options={QUICK_HOURS}
+                itemClassName="w-[4.5rem] px-2 sm:min-h-11"
+              />
             </div>
             {hoursError ? (
               <p role="alert" className="text-xs text-destructive">

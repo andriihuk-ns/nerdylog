@@ -1,17 +1,46 @@
-import * as React from "react"
-import { cn } from "cn"
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "cn";
 
-function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
-  return (
-    <textarea
-      data-slot="textarea"
-      className={cn(
-        "flex field-sizing-content min-h-16 w-full rounded-lg border border-input bg-card px-2.5 py-2 text-base transition-colors outline-none placeholder:text-muted-foreground hover:border-input-hover focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60 disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
-        className
-      )}
-      {...props}
-    />
-  )
-}
+const textareaVariants = cva(
+  "flex field-sizing-content w-full transition-colors outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 read-only:bg-muted/40 read-only:text-muted-foreground aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+  {
+    variants: {
+      variant: {
+        default:
+          "rounded-lg border border-input bg-card px-3 py-2 hover:border-input-hover focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/60",
+        borderless: "rounded-none border-0 bg-transparent p-0 focus-visible:ring-0",
+      },
+      textareaSize: {
+        sm: "min-h-14 text-sm",
+        md: "min-h-20 text-base md:text-sm",
+        lg: "min-h-28 text-base",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      textareaSize: "md",
+    },
+  },
+);
 
-export { Textarea }
+export interface TextareaProps
+  extends React.ComponentPropsWithoutRef<"textarea">,
+    VariantProps<typeof textareaVariants> {}
+
+const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
+  ({ className, variant = "default", textareaSize = "md", ...props }, ref) => {
+    return (
+      <textarea
+        ref={ref}
+        data-slot="textarea"
+        data-variant={variant}
+        className={cn(textareaVariants({ variant, textareaSize, className }))}
+        {...props}
+      />
+    );
+  },
+);
+Textarea.displayName = "Textarea";
+
+export { Textarea, textareaVariants };

@@ -1,11 +1,17 @@
 /*
- * Tempo design tokens. Spec and contrast table: docs/05-design-system.md.
- * One system: Tempo values live in the shadcn CSS variables below and are
- * exposed to Tailwind through `@theme inline`. Do not add a parallel palette.
+ * Tempo design tokens & base stylesheet. Spec and contrast table: docs/05-design-system.md.
+ * 3-tier token hierarchy:
+ *   1. src/styles/tokens/primitives.css (raw palette, type, space, radii, motion)
+ *   2. src/styles/tokens/semantic.css   (:root + .dark semantic intent mappings)
+ *   3. src/styles/tokens/components.css (component dimensions, radii, grid rules)
+ * Exposed to Tailwind v4 through `@theme inline`.
  */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../styles/tokens/primitives.css";
+@import "../styles/tokens/semantic.css";
+@import "../styles/tokens/components.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -27,7 +33,7 @@
   --font-mono:
     var(--font-geist-mono), "SF Mono", ui-monospace, Menlo, Consolas, monospace;
 
-  /* shadcn surface + ink */
+  /* Surface + Ink */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -43,10 +49,12 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-input-hover: var(--input-hover);
   --color-ring: var(--ring);
+  --color-brand-accent: var(--brand-accent);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -61,13 +69,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /*
-   * Tempo semantic tokens. Each has three roles:
-   *   <name>            ink/fill: text on background/card/subtle, bars, dots
-   *   <name>-foreground text on a solid <name> fill
-   *   <name>-subtle     tinted background (cells, pills, banners)
-   * Usage: text-work, bg-warning-subtle, bg-pto text-pto-foreground.
-   */
+  /* Semantic Meaning Tokens */
   --color-work: var(--work);
   --color-work-foreground: var(--work-foreground);
   --color-work-subtle: var(--work-subtle);
@@ -81,7 +83,7 @@
   --color-holiday-foreground: var(--holiday-foreground);
   --color-holiday-subtle: var(--holiday-subtle);
 
-  /* Radius: 10px base, calm and consistent */
+  /* Radii: 10px base */
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -89,6 +91,10 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Elevation Shadows */
+  --shadow-elevated: var(--shadow-elevated);
+  --shadow-pill: var(--shadow-pill);
 }
 
 /* Motion easing: always emitted as CSS vars and as ease-spring / ease-standard utilities */
@@ -97,130 +103,7 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
-:root {
-  /* Motion durations (easing lives in @theme static above) */
-  --duration-fast: 120ms; /* hover, press, cell focus */
-  --duration-base: 200ms; /* pills, popovers, optimistic flash */
-  --duration-slow: 320ms; /* drawers, modals */
-
-  /* Low-contrast directional shadows separate pinned table columns from scrolled cells. */
-  --sticky-edge-shadow-left: 4px 0 8px -5px rgb(17 17 19 / 0.2);
-  --sticky-edge-shadow-right: -4px 0 8px -5px rgb(17 17 19 / 0.2);
-
-  /* Layout */
-  --radius: 0.625rem;
-  --hairline: 1px;
-  --target-min: 44px; /* HIG minimum hit target */
-
-  /* Surfaces + ink (light) */
-  --background: #ffffff;
-  --foreground: #111113;
-  --card: #ffffff;
-  --card-foreground: #111113;
-  --popover: #ffffff;
-  --popover-foreground: #111113;
-  --primary: #18181b;
-  --primary-foreground: #fafafa;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --muted: #f4f4f5;
-  --muted-foreground: #5f5f67;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --destructive: #c81e1e;
-  --border: #e4e4e7; /* decorative hairline */
-  --input: #d4d4d8; /* A16: light form control edge; focus gets a 2px ring */
-  --input-hover: #a1a1aa; /* hover edge */
-  --ring: #71717a;
-
-  /* Semantic (light) */
-  --work: #047857;
-  --work-foreground: #ffffff;
-  --work-subtle: #ecfdf5;
-  --warning: #b45309;
-  --warning-foreground: #ffffff;
-  --warning-subtle: #fff8e6;
-  --pto: #be123c;
-  --pto-foreground: #ffffff;
-  --pto-subtle: #fff1f2;
-  --holiday: #475569;
-  --holiday-foreground: #ffffff;
-  --holiday-subtle: #f1f5f9;
-
-  /* Charts follow the semantic order: work, holiday, warning, pto, neutral */
-  --chart-1: var(--work);
-  --chart-2: var(--holiday);
-  --chart-3: var(--warning);
-  --chart-4: var(--pto);
-  --chart-5: #a1a1aa;
-
-  /* Sidebar */
-  --sidebar: #ffffff;
-  --sidebar-foreground: #111113;
-  --sidebar-primary: #18181b;
-  --sidebar-primary-foreground: #fafafa;
-  --sidebar-accent: #e9e9ec;
-  --sidebar-accent-foreground: #111113;
-  --sidebar-border: #e4e4e7;
-  --sidebar-ring: #71717a;
-}
-
-.dark {
-  /* Surfaces + ink (dark) */
-  --background: #111113;
-  --foreground: #f4f4f5;
-  --card: #18181b;
-  --card-foreground: #f4f4f5;
-  --popover: #1c1c1f;
-  --popover-foreground: #f4f4f5;
-  --primary: #f4f4f5;
-  --primary-foreground: #18181b;
-  --secondary: #232326;
-  --secondary-foreground: #f4f4f5;
-  --muted: #232326;
-  --muted-foreground: #a1a1aa;
-  --accent: #232326;
-  --accent-foreground: #f4f4f5;
-  --destructive: #f87171;
-  --border: #2a2a2e;
-  --input: #3f3f46;
-  --input-hover: #5c5c66;
-  --ring: #a1a1aa;
-
-  /* Semantic (dark): lighter ink, dark text on solid fills */
-  --work: #34d399;
-  --work-foreground: #04261a;
-  --work-subtle: #0d2a20;
-  --warning: #fbbf24;
-  --warning-foreground: #261a00;
-  --warning-subtle: #2b2110;
-  --pto: #fb7185;
-  --pto-foreground: #2a0a10;
-  --pto-subtle: #2e1519;
-  --holiday: #94a3b8;
-  --holiday-foreground: #0f172a;
-  --holiday-subtle: #1c222c;
-
-  --chart-5: #52525b;
-
-  --sidebar: #18181b;
-  --sidebar-foreground: #f4f4f5;
-  --sidebar-primary: #f4f4f5;
-  --sidebar-primary-foreground: #18181b;
-  --sidebar-accent: #232326;
-  --sidebar-accent-foreground: #f4f4f5;
-  --sidebar-border: #2a2a2e;
-  --sidebar-ring: #a1a1aa;
-
-  --sticky-edge-shadow-left: 4px 0 8px -5px rgb(0 0 0 / 0.48);
-  --sticky-edge-shadow-right: -4px 0 8px -5px rgb(0 0 0 / 0.48);
-}
-
-/*
- * Numbers: every hour, total, percentage and date uses tabular figures.
- * `tabular` = Tailwind `tabular-nums` plus Inter's tnum feature, so it also
- * works where font-variant-numeric is reset. Right-align is the cell's job.
- */
+/* Numbers: every hour, total, percentage and date uses tabular figures. */
 @utility tabular {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1, "cv11" 1;
@@ -254,6 +137,16 @@
   min-width: var(--target-min);
 }
 
+/* Expand hit target of a compact visual element to >= 44px via pseudo-element */
+@utility hit-target-expand {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -266,15 +159,14 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-size: 0.875rem; /* 14px body */
-    line-height: 1.25rem;
+    font-size: var(--primitive-text-sm); /* 14px body */
+    line-height: var(--primitive-leading-sm);
     font-feature-settings: "cv11" 1, "ss01" 1;
   }
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
-  /* Pointer on everything clickable. In base, so cursor-grab / cursor-text utilities still win. */
   :where(
     a[href],
     button,

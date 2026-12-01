@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { useTranslations } from "next-intl";
 import { parseHoursInput } from "@/components/lib/format";
+import { Input } from "@/components/ui/input";
 
 export type CommitMove = "down" | "right" | "left" | "none";
 
@@ -57,7 +58,8 @@ export function CellEditor({ initial, label, onCommit, onCancel, onOpenNote }: P
 
   return (
     <div className="relative h-full">
-      <input
+      <Input
+        variant="inline"
         autoFocus
         inputMode="decimal"
         autoComplete="off"
@@ -81,13 +83,13 @@ export function CellEditor({ initial, label, onCommit, onCancel, onOpenNote }: P
           }
         }}
         onFocus={(e) => e.currentTarget.select()}
-        className="tabular h-11 w-full bg-card px-3 text-right font-medium outline-none ring-2 ring-ring ring-inset aria-invalid:ring-destructive"
+        className="h-11 bg-card px-3 font-medium ring-2 ring-ring ring-inset aria-invalid:ring-destructive"
       />
       {error ? (
         <p
           id={errorId}
           role="alert"
-          className="absolute top-full right-0 z-20 mt-1 rounded-sm bg-popover px-2 py-1 text-xs whitespace-nowrap text-destructive shadow-[0_8px_24px_rgb(0_0_0/0.08)]"
+          className="absolute top-full right-0 z-20 mt-1 rounded-sm bg-popover px-2 py-1 text-xs whitespace-nowrap text-destructive shadow-[var(--shadow-elevated)]"
         >
           {error}
         </p>
