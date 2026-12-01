@@ -1,0 +1,17 @@
+<!--
+  The app sets --font-inter / --font-geist-mono through next/font in layout.tsx. Storybook has no
+  root layout, so without these the `var(--font-inter)` in globals.css is invalid and the whole
+  font-family declaration falls back to the browser serif. Load the same families here.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+/>
+<style>
+  :root {
+    --font-inter: "Inter";
+    --font-geist-mono: "Geist Mono";
+  }
+</style>
