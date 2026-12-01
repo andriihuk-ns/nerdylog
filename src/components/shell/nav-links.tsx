@@ -11,7 +11,7 @@ export interface NavItem {
 
 /** Desktop nav (≥ 640px). On phones the same links live in the avatar menu (MobileNavItems). */
 export function NavLinks({ items, label }: { items: NavItem[]; label: string }) {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   return (
     <nav aria-label={label} className="hidden h-full items-stretch gap-1 sm:flex">
       {items.map((item) => {
@@ -38,6 +38,6 @@ export function NavLinks({ items, label }: { items: NavItem[]; label: string }) 
 
 /** The nav item matching the current path (desktop nav and the phone menu). */
 export function useActiveHref(items: NavItem[]): string | null {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
   return items.find((i) => pathname === i.href || pathname.startsWith(`${i.href}/`))?.href ?? null;
 }
