@@ -14,15 +14,10 @@ interface ConfirmDemoProps extends ConfirmOptions {
 function ConfirmDemo({ triggerLabel, ...options }: ConfirmDemoProps) {
   const [open, setOpen] = useState(false);
   return (
-    <>
-      <Button
-        variant={options.destructive === false ? "outline" : "destructive"}
-        onClick={() => setOpen(true)}
-      >
-        {triggerLabel}
-      </Button>
+    <div className="flex justify-center">
+      <Button onClick={() => setOpen(true)}>{triggerLabel}</Button>
       <ConfirmDialog {...options} open={open} onResult={() => setOpen(false)} />
-    </>
+    </div>
   );
 }
 
@@ -30,7 +25,7 @@ const meta = {
   title: "Shell/ConfirmDialog",
   component: ConfirmDemo,
   args: {
-    triggerLabel: "Delete project",
+    triggerLabel: "Open dialog",
     title: 'Delete project "DOG"?',
     description: "This can't be undone.",
     confirmLabel: "Delete",
@@ -45,7 +40,7 @@ export const Destructive: Story = {};
 
 export const NonDestructive: Story = {
   args: {
-    triggerLabel: "Archive project",
+    triggerLabel: "Open dialog",
     title: "Archive project?",
     description: "The project stays available in exports.",
     confirmLabel: "Archive",
