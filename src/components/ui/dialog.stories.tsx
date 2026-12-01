@@ -1,58 +1,60 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "./button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "./dialog";
 
+interface DialogDemoProps {
+  title: string;
+  description: string;
+  triggerLabel: string;
+  size?: "sm" | "md" | "lg";
+}
+
+/** Trigger-owned dialog: stories start closed so the docs page stays usable. */
+function DialogDemo({ title, description, triggerLabel, size = "lg" }: DialogDemoProps) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button variant="outline">{triggerLabel}</Button>
+      </DialogTrigger>
+      <DialogContent size={size}>
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
+        <div className="flex justify-end gap-2 p-4">
+          <Button variant="outline" onClick={() => setOpen(false)}>
+            Cancel
+          </Button>
+          <Button onClick={() => setOpen(false)}>Save</Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 const meta = {
   title: "UI/Dialog",
-  component: Dialog,
-  args: { defaultOpen: true },
-} satisfies Meta<typeof Dialog>;
+  component: DialogDemo,
+  args: {
+    title: "Edit project",
+    description: "Changes apply to everyone on the project.",
+    triggerLabel: "Open dialog",
+  },
+  argTypes: { size: { control: "inline-radio", options: ["sm", "md", "lg"] } },
+} satisfies Meta<typeof DialogDemo>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  render: (args) => (
-    <Dialog {...args}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Edit project</DialogTitle>
-          <DialogDescription>Changes apply to everyone on the project.</DialogDescription>
-        </DialogHeader>
-        <div className="flex justify-end gap-2 p-4">
-          <Button variant="outline">Cancel</Button>
-          <Button>Save</Button>
-        </div>
-      </DialogContent>
-    </Dialog>
-  ),
-};
+export const Default: Story = {};
 
 export const Small: Story = {
-  render: (args) => (
-    <Dialog {...args}>
-      <DialogContent size="sm">
-        <DialogHeader>
-          <DialogTitle>Remove member?</DialogTitle>
-          <DialogDescription>They lose access to this project immediately.</DialogDescription>
-        </DialogHeader>
-      </DialogContent>
-    </Dialog>
-  ),
-};
-
-export const Triggered: Story = {
-  render: () => (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">Open dialog</Button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Edit project</DialogTitle>
-          <DialogDescription>Changes apply to everyone on the project.</DialogDescription>
-        </DialogHeader>
-      </DialogContent>
-    </Dialog>
-  ),
+  args: {
+    title: "Remove member?",
+    description: "They lose access to this project immediately.",
+    triggerLabel: "Remove member",
+    size: "sm",
+  },
 };

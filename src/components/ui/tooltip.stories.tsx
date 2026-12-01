@@ -13,7 +13,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
-    <Tooltip defaultOpen>
+    <Tooltip>
       <TooltipTrigger asChild>
         <Button variant="outline">Hover me</Button>
       </TooltipTrigger>
@@ -24,7 +24,7 @@ export const Default: Story = {
 
 export const WithIcon: Story = {
   render: () => (
-    <Tooltip defaultOpen>
+    <Tooltip>
       <TooltipTrigger asChild>
         <Button variant="ghost" size="icon" aria-label="About allocations">
           <Info />

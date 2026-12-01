@@ -14,15 +14,14 @@ import {
 const meta = {
   title: "UI/DropdownMenu",
   component: DropdownMenu,
-  args: { defaultOpen: true },
 } satisfies Meta<typeof DropdownMenu>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  render: (args) => (
-    <DropdownMenu {...args}>
+  render: () => (
+    <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline">Project actions</Button>
       </DropdownMenuTrigger>
